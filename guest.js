@@ -1,5 +1,4 @@
-// Set to the deployed comment service URL after connecting the owner's account.
-const service = '';
+const service = 'https://ganzyii-comments.anzyii-comments.workers.dev';
 const byId = id => document.getElementById(id);
 const titles = {green:'绿色双元创新', insurance:'董责险', fraud:'医保欺诈', multimodal:'多模态情感分析', bunching:'Bunching 讲解'};
 const selected = new URLSearchParams(location.search).get('topic');
@@ -66,6 +65,7 @@ if (!service) {
   statusLine.textContent = '公开留言尚未开放。' + (topic === 'sing' ? '当前录音仅供本机试听。' : '');
 } else {
   byId('post').disabled = false;
+  statusLine.textContent = '署名可以留空。提交后由 Ganzyii 审核，通过后其他人可以' + (topic === 'sing' ? '阅读和收听。' : '阅读。');
   refresh().catch(() => { statusLine.textContent = '留言暂时加载失败，请稍后刷新。'; });
 }
 byId('guest').onsubmit = async event => {
@@ -79,6 +79,8 @@ byId('guest').onsubmit = async event => {
     data.set('topic', topic);
     if (clip) data.set('audio', clip, 'voice');
     const response = await fetch(service, {method:'POST',body:data});
+    if (response.status === 429) { statusLine.textContent = '提交得有点快，请稍后再试。'; return; }
+    if (response.status === 413) { statusLine.textContent = '录音文件太大，请重录短一些再提交。'; return; }
     if (!response.ok) throw new Error();
     statusLine.textContent = '已收到，审核后将公开显示。';
     form.reset();
