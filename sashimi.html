@@ -1,3 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>你能吃多少三文鱼？ · Ganzyii</title><link rel="icon" href="star.svg"><link rel="stylesheet" href="style.css"></head>
-<body><main class="sheet"><header><a href="personal.html">返回个人特长</a></header><h1>你能吃多少三文鱼？</h1><p>我的纪录是 60 片。你呢？点一下，加一片。</p><button id="eat" class="tab" type="button"><img width="120" src="salmon.svg" alt="">再吃一片</button><p aria-live="polite"><output id="count">0</output> 片</p><button id="reset">重新数</button><script>const count = document.querySelector('#count');document.querySelector('#eat').onclick = () => { count.value = String(Number(count.value) + 1); };document.querySelector('#reset').onclick = () => { count.value = '0'; };</script></main></body></html>
+<body><main class="sheet"><header><a href="personal.html">返回个人特长</a></header>
+<h1>你能吃多少三文鱼？</h1><p>我的纪录是 60 片。你呢？点一下，加一片。</p>
+<button id="eat" class="tab" type="button"><img width="120" src="salmon.svg" alt="">再吃一片</button>
+<p aria-live="polite"><output id="count">0</output> 片 · <span id="compare">距 Ganzyii 的纪录还差 60 片</span></p>
+<button id="reset" type="button">重新数</button>
+<form id="join"><label>上榜昵称<input id="nickname" maxlength="24" required autocomplete="nickname"></label><button>用这个成绩上榜</button></form>
+<p id="feedback" role="status">提交后大家都能看到你的昵称和片数，同一浏览器保留最高纪录。</p>
+<h2>三文鱼排行榜</h2><p id="latest"></p><table style="width:100%;text-align:left"><thead><tr><th>名次</th><th>昵称</th><th>片数</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="board-status" role="status"></p><button id="refresh">刷新榜单</button> <button id="more" hidden>下一页</button> <button id="prev" hidden>上一页</button></main><script src="salmon.js"></script></body></html>
