@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Economic Uncertainty and Corporate Resource Allocation Efficiency: Evidence from Big Data · 甘梓萦 | Ziying Gan</title><link rel="stylesheet" href="style.css">
+<header><div><a class="brand" href="index.html">Ziying Gan</a><nav><a href="index.html" >首页</a><a href="research.html" aria-current="page">研究</a><a href="courses.html" >课程</a><a href="teaching.html" >教学</a><a href="history.html" >履历</a><a href="cv.pdf">CV ↗</a></nav></div></header>
+<main><a href="research.html">← 全部研究</a><article><h1>Economic Uncertainty and Corporate Resource Allocation Efficiency: Evidence from Big Data</h1><aside>工作论文 · 经济不确定性与企业资源配置效率</aside><h3>摘要</h3>
+<p>当经济环境更难预测时，企业的生产规模会在多大程度上偏离最优水平？我将省级经济数据与 2012—2022 年的企业面板数据匹配。基于 31,975 个企业年度观测值，基准回归显示，在控制企业特征以及行业和年份固定效应后，省级经济不确定性越高，企业资源错配越严重。</p>
+<h3>如何区分经济波动和不确定性？</h3>
+<p>即使经济指标大幅波动，企业也可能提前预判这种变化。我参考 Jurado、Ludvigson 和 Ng 在 <i>American Economic Review</i> 发表的《<a href="https://doi.org/10.1257/aer.20131193">Measuring Uncertainty</a>》（2015），用现有信息难以预测的部分衡量不确定性。</p>
+<p>我从涵盖财政、投资、消费和对外贸易等领域的省级数据中提取共同因子，结合各指标的历史值逐项预测，再用随机波动模型估计预测误差的条件标准差。将这些标准差等权平均后，我得到各省每年的经济不确定性指数（EU）。</p>
+<h3>如何衡量企业资源配置效率？</h3>
+<p>企业规模小，可能源于生产率差异，也可能源于资本配置受到扭曲。为区分两者，我借鉴 Hsieh 和 Klenow（2009）的资源错配框架，分行业估计资本产出弹性，结合企业生产率，推算资本和产出扭曲均为零时的最优产出价值。</p>
+<p>我用最优产出价值与实际产出价值之比衡量相对差距，取该比值与 1 之差的绝对值，加 1 后取自然对数。这样，无论企业生产规模过大还是过小，偏离最优水平越远，错配指标就越高。</p>
+<h3>中美贸易摩擦下，结论是否仍然成立？</h3>
+<p>企业资源错配也可能加剧地区经济波动。为考察这一反向因果问题，我进一步以 2018 年中美贸易摩擦升级为冲击，结合美国加征关税清单和 2017 年中国对美出口结构，计算各行业的关税暴露度。</p>
+<p>我将行业关税暴露度与冲击后时期的虚拟变量交互，采用连续处理强度的双重差分法（DID），比较不同暴露程度行业的企业在冲击前后的变化。事件研究显示，冲击前各期系数接近零且不显著，冲击后，关税暴露度较高的行业出现了更大的资源错配增幅。</p>
+<p>我还随机指定冲击时间，重复估计 1,000 次。安慰剂估计集中在零附近，与实际估计明显不同。改用主成分法构建指数、加入行业与年份交互固定效应、剔除 2020—2022 年样本或使用滞后一期的解释变量和控制变量后，基准结果的方向和显著性保持一致。</p></article></main><footer><span>甘梓萦 &nbsp; Ziying Gan</span><span><a href="https://github.com/Ganzyii">GitHub ↗</a></span></footer></html>
